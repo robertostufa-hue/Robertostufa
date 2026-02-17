@@ -153,7 +153,10 @@ export default function App() {
   const [editingClient, setEditingClient] = useState<Partial<Client> | null>(null);
 
   const openNewClientForm = () => {
-    // Se c'è un partner attivo e si chiama Roberto Stufa, proponiamo i suoi dati
+    // Navighiamo alla tab Clienti per mostrare il modulo
+    setActiveTab(AppTab.CLIENTS);
+    
+    // Se c'è un partner attivo e si chiama Roberto Stufa, proponiamo i suoi dati come base
     if (activeClient && activeClient.name.toLowerCase().includes("roberto stufa")) {
       setEditingClient({
         name: '', 
